@@ -1,7 +1,6 @@
-import {mountTheme} from './themes.js';
 import {lift,sortSteps,searchSteps,tourSteps} from './algorithm-core.js';
 
-mountTheme();
+
 const el = id => document.getElementById(id);
 const numbers = [2,5,8,11,14,17,20,23,26,29,32,35];
 const maps = [
@@ -54,7 +53,9 @@ const lessons = {
     takeaway:'Binary search needs sorted data. Linear search can work on any list and wins when the first tile is the target.'
   }
 };
-let topic, lesson, example, input, frames, index, timer;
+let topic, lesson, example, input, steps, index, timer;
+const buttons = el('method').querySelectorAll('button');
+let method = 0;
 const city = n => String.fromCharCode(65+n);
 function draw(frame) {
   if (topic === 'lift') {
@@ -86,18 +87,18 @@ function draw(frame) {
 function pause() {
   clearInterval(timer);
   timer = null;
-  el('play').textContent = index === frames?.length-1 ? 'Replay' : 'Play';
+  el('play').textContent = index === steps?.length-1 ? 'Replay' : 'Play';
 }
 function show(step) {
   index = step;
-  const frame = frames[index];
+  const frame = steps[index];
   el('scene').innerHTML = draw(frame);
-  el('counter').textContent = 'Step ' + (index+1) + ' of ' + frames.length;
+  el('counter').textContent = 'Step ' + (index+1) + ' of ' + steps.length;
   el('measure').textContent = lesson.measure(frame);
   el('timeline').value = index;
   el('explanation').textContent = frame.text;
   el('back').disabled = index === 0;
-  el('next').disabled = index === frames.length-1;
+  el('next').disabled = index === steps.length-1;
   if (el('next').disabled) pause();
   else el('play').textContent = timer ? 'Pause' : 'Play';
 }
@@ -105,11 +106,11 @@ function start() {
   pause();
   if (lesson.prompt) el('data').value = input.join(', ');
   el('error').textContent = '';
-  const method = el('method').selectedIndex;
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i === method)));
   const runs = lesson.methods.map((_,i)=>lesson.run(input,i===1));
-  frames = runs[method];
+  steps = runs[method];
   el('rule').textContent = lesson.rules[method];
-  el('timeline').max = frames.length-1;
+  el('timeline').max = steps.length-1;
   el('results').innerHTML = runs.map((run,i)=>{
     const last = run.at(-1);
     const path = topic === 'tour' ? last.path.map(city) : topic === 'lift' ? [4,...last.visited] : [];
@@ -131,7 +132,8 @@ function choose() {
   for (const link of el('topics').children) link.setAttribute('aria-current',link.hash === '#'+topic ? 'page' : 'false');
   el('question').textContent = lesson.question;
   el('goal').textContent = lesson.goal;
-  el('method').innerHTML = lesson.methods.map(name=>'<option>'+name+'</option>').join('');
+  method = 0;
+  buttons.forEach((button,i)=>{button.textContent = lesson.methods[i];});
   el('prompt').textContent = lesson.prompt || '';
   el('input-label').hidden = el('apply').hidden = !lesson.prompt;
   el('compare').open = false;
@@ -152,7 +154,12 @@ function apply() {
   start();
 }
 el('topics').innerHTML = Object.entries(lessons).map(([key,item])=>'<a href="#'+key+'">'+item.title+'</a>').join('');
-el('method').onchange = start;
+buttons.forEach((button,i)=>{
+  button.onclick = ()=>{
+    method = i;
+    start();
+  };
+});
 el('example').onclick = ()=>loadExample(example+1);
 el('apply').onclick = apply;
 el('data').oninput = ()=>{
@@ -166,10 +173,17 @@ el('next').onclick = ()=>{pause();show(index+1);};
 el('timeline').oninput = event=>{pause();show(Number(event.target.value));};
 el('play').onclick = ()=>{
   if (timer) return pause();
-  if (index === frames.length-1) show(0);
+  if (index === steps.length-1) show(0);
   el('play').textContent = 'Pause';
   timer = setInterval(()=>show(index+1),1150);
 };
 window.addEventListener('hashchange',choose);
 document.addEventListener('visibilitychange',()=>{if (document.hidden) pause();});
 choose();
+el('interactive').hidden = false;
+el('examples').hidden = true;
+
+// A theme or analytics loading failure should never disable the player.
+import('./themes.js').then(({mountTheme})=>mountTheme()).catch(()=>{
+  document.documentElement.dataset.theme = 'classic';
+});

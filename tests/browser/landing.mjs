@@ -13,7 +13,10 @@ await page.setViewportSize({width:320,height:800});
 for (const topic of ['lift','tour','sort','search']) {
   await page.locator('#topics a[href="#'+topic+'"]').click();
   await page.locator('#topics a[aria-current="page"][href="#'+topic+'"]').waitFor();
-  await page.locator('#method').selectOption({index:1});
+  const methods = page.locator('#method button');
+  assert.equal(await methods.count(),2);
+  await methods.nth(1).click();
+  assert.equal(await methods.nth(1).getAttribute('aria-pressed'),'true');
   await page.locator('#timeline').press('End');
   assert.equal(await page.locator('#next').isDisabled(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);

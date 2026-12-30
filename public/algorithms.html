@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="classic">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,12 +18,35 @@
   <main>
     <h1>Visual algorithms</h1>
     <p>An algorithm is a set of steps for solving a problem. Try the same puzzle two ways.</p>
+    <section id="examples">
+      <p>Open any method below to see how it works. For animated playback, open this file in a browser with JavaScript enabled.</p>
+      <h2>Lift scheduling</h2>
+      <p>Start at floor 4. Calls arrive from 8, 2, 6, 1 and 5.</p>
+      <details><summary>First come, first served</summary><p>4 → 8 → 2 → 6 → 1 → 5</p><p>Follow the call order. Going back and forth adds up to 23 floors.</p></details>
+      <details><summary>Sweep up, then down (LOOK)</summary><p>4 → 5 → 6 → 8 → 2 → 1</p><p>Collect calls on the way up, then reverse once. This takes 11 floors.</p></details>
+      <h2>Travelling salesman</h2>
+      <p>Visit every city once, then return to A.</p>
+      <details><summary>Nearest neighbour</summary><p>A → C → D → G → B → E → F → A · 1,305.7 units</p><p>Take the nearest unvisited city at each turn. The return journey can be expensive.</p></details>
+      <details><summary>Try every order</summary><p>A → B → G → D → E → F → C → A · 1,004.8 units</p><p>With six stops after A, test 6 × 5 × 4 × 3 × 2 × 1 = 720 orders. Keep the shortest complete trip.</p></details>
+      <h2>Sorting</h2>
+      <details><summary>Bubble sort</summary><p>3 1 2 → 1 3 2 → 1 2 3</p><p>Compare neighbours and swap when the left number is bigger. The biggest number moves to the end.</p></details>
+      <details><summary>Insertion sort</summary><p>[3] 1 2 → [1 3] 2 → [1 2 3]</p><p>Keep the group in brackets ordered. Insert 1 before 3, then slide 2 between 1 and 3.</p></details>
+      <h2>Searching</h2>
+      <p>Find 32 in the ordered list 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35.</p>
+      <details><summary>Linear search</summary><p>Start at 2 and check every tile until 32. That takes 11 checks.</p></details>
+      <details><summary>Binary search</summary><p>17 → 26 → 32</p><p>Check the middle. After 17, ignore everything up to 17. After 26, ignore everything up to 26. Find 32 on the third check.</p></details>
+    </section>
+    <div id="interactive" hidden>
     <nav id="topics" aria-label="Choose a problem"></nav>
     <section class="lab">
       <div class="intro">
         <h2 id="question"></h2>
         <p id="goal"></p>
-        <label>Method<select id="method"></select></label>
+        <fieldset id="method">
+          <legend>Choose a method</legend>
+          <button type="button" aria-pressed="true">First come, first served</button>
+          <button type="button" aria-pressed="false">Sweep up, then down (LOOK)</button>
+        </fieldset>
         <p id="rule"></p>
         <label id="input-label"><span id="prompt"></span><input id="data" autocomplete="off" maxlength="65"></label>
         <div class="actions"><button id="apply">Use input</button><button id="example">New example</button></div>
@@ -41,6 +64,7 @@
       </div>
     </section>
     <details id="compare"><summary>Compare both methods</summary><div id="results"></div></details>
+    </div>
   </main>
   <footer><a href="/usage-privacy.html">Usage &amp; privacy</a></footer>
 </body>

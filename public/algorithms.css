@@ -53,3 +53,12 @@ summary{cursor:pointer;font-weight:700}
   #explanation{font-size:14px}
   h2{font-size:22px}
 }
+
+#method{border:0;padding:0;margin:0;min-width:0}
+#method legend{font-size:14px;font-weight:700;padding:0}
+#method button{display:block;width:100%;text-align:left;margin:7px 0}
+#method button::before{content:"○";margin-right:8px}
+#method button[aria-pressed=true]{background:var(--theme-accent);color:white}
+#method button[aria-pressed=true]::before{content:"✓"}
+#examples h2{margin-top:26px}
+#examples details{padding:15px;margin-top:8px}

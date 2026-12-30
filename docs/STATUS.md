@@ -149,3 +149,7 @@ Validation: 114 unit tests pass, including frozen lesson/exercise compatibility 
 ## 2026-12-30 · Visual algorithms
 
 Added a fourth hub activity with four interactive comparisons and eight methods. The lift handles a fixed queue, the tour checks all 720 orders on seven-city maps, and the number lessons compare sorting and searching strategies. Four targeted Node tests and JavaScript syntax checks passed. The landing browser suite now covers the player at 320px. Browser execution and Cloudflare deployment pending verification.
+
+### 2026-12-30 · Method picker recovery
+
+Both methods are visible as buttons. The page starts with eight worked examples and replaces them only after the player renders. Theme loading is optional. Four Node tests passed and the standalone script switched through all eight methods in a simulated DOM. Live browser and Worker verification remain pending.
