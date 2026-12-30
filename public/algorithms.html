@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visual Algorithms · ReasonLab</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="algorithms.css">
+  <script type="module" src="algorithms.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/#explore"><span class="logo">r.</span>ReasonLab</a>
+    <nav><a data-hub href="/#explore">← All activities</a></nav>
+  </header>
+  <main>
+    <h1>Visual algorithms</h1>
+    <p>An algorithm is a set of steps for solving a problem. Try the same puzzle two ways.</p>
+    <nav id="topics" aria-label="Choose a problem"></nav>
+    <section class="lab">
+      <div class="intro">
+        <h2 id="question"></h2>
+        <p id="goal"></p>
+        <label>Method<select id="method"></select></label>
+        <p id="rule"></p>
+        <label id="input-label"><span id="prompt"></span><input id="data" autocomplete="off" maxlength="65"></label>
+        <div class="actions"><button id="apply">Use input</button><button id="example">New example</button></div>
+        <p role="alert" id="error"></p>
+      </div>
+      <div class="player">
+        <div id="scene"></div>
+        <div class="progress"><strong id="counter"></strong><span id="measure"></span></div>
+        <input type="range" min="0" id="timeline" aria-label="Explore steps">
+        <p id="explanation" aria-live="polite"></p>
+        <div class="actions">
+          <button id="reset">Reset</button><button id="back">Back</button>
+          <button id="play" class="primary">Play</button><button id="next">Next</button>
+        </div>
+      </div>
+    </section>
+    <details id="compare"><summary>Compare both methods</summary><div id="results"></div></details>
+  </main>
+  <footer><a href="/usage-privacy.html">Usage &amp; privacy</a></footer>
+</body>
+</html>

@@ -164,3 +164,7 @@ Optional adult cloud saving uses `/api/progress`, a new D1 `learning_progress` t
 ## 2026-11-18 course expansion
 
 French adds append-only curriculum in `french-extra-data.js` (48 lessons, eight stages), integrated through `french-data.js` and eight journey chapters. Kannada extends `indic-data.js` to 24 lessons/six stages; Tamil remains 12. Landing/passport totals derive from curriculum arrays. Lesson scene mappings reuse the original SVG illustration system. Existing lesson objects and vocabulary indices are frozen by `tests/fixtures/course-expansion-baseline.json`; do not regenerate this fixture to hide compatibility changes. `makeExercises` keeps the original six French stages’ distractor pool stable, preserving old seeded drafts. New stages use the expanded pool. Course/review/cloud schemas remain version 1; no migration or database change is required.
+
+## Visual algorithms
+
+The activity hub opens `public/algorithms.html`. The shared theme selector and guest navigation work independently of profile storage. The player in `algorithms.js` renders immutable step snapshots from `algorithm-core.js` as floors, SVG routes, bars or tiles. The exact tour is bounded to seven cities. The player pauses when hidden. Practice input and playback live in memory and never contribute to learner assessments or sync.

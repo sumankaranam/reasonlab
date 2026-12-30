@@ -4,6 +4,8 @@ Mobile-friendly reasoning, French/Tamil/Kannada learning and interest exploratio
 
 ## Features
 
+- Visual algorithms at `/algorithms.html` lets learners compare lift scheduling, travelling salesman tours, sorting and searching one step at a time.
+
 - My Learning Today: per-learner next steps, language continuation, due word reviews and a growing learning garden.
 - Five-word spaced vocabulary review in French, Tamil and Kannada.
 - Optional adult cloud saving across devices, with explicit conflict choices and cloud deletion. See [cloud progress](docs/CLOUD-PROGRESS.md) for included data and verification limits.
@@ -98,4 +100,4 @@ Aggregate daily page views and estimated tab visits are collected without child/
 
 ## Welcome and navigation
 
-Start at `/`: choose adult sign-in or guest exploration, then Language learning, Reasoning & memory, or Interests & personality. Returning adults and guests in the same tab go to the activity hub. French is available; other language courses are marked Coming soon. Reasoning is at `/kids.html`; existing progress is preserved. Every learning section has guarded navigation back to the hub.
+Start at `/`: choose adult sign-in or guest exploration, then Language learning, Reasoning & memory, Interests & personality, or Visual algorithms. Returning adults and guests in the same tab go to the activity hub. French is available; other language courses are marked Coming soon. Reasoning is at `/kids.html`; existing progress is preserved. Every learning section has guarded navigation back to the hub.

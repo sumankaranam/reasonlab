@@ -4,7 +4,23 @@ const base=process.env.FR_BASE||'http://127.0.0.1:5188';const browser=await chro
 try{
 const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(()=>localStorage.setItem('reasonlab-usage-optout','true'));const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.goto(base+'/');await page.locator('#explore-guest').waitFor();assert.equal(await page.locator('.path-card').count(),0);assert.equal(await page.locator('#landing a[href="/account.html"]').count(),1);await page.screenshot({path:'work/landing-welcome-mobile.png',fullPage:true});
-await page.locator('#explore-guest').click();await page.locator('.path-grid').waitFor();assert.equal(await page.locator('.path-grid .path-card').count(),3);await page.reload();await page.locator('.path-grid').waitFor();
+await page.locator('#explore-guest').click();await page.locator('.path-grid').waitFor();assert.equal(await page.locator('.path-grid .path-card').count(),4);await page.reload();await page.locator('.path-grid').waitFor();
+await page.locator('a[href="/algorithms.html"]').click();
+await page.locator('#next').click();
+assert.match(await page.locator('#counter').innerText(),/Step 2 of/);
+await page.locator('#back').click();
+await page.setViewportSize({width:320,height:800});
+for (const topic of ['lift','tour','sort','search']) {
+  await page.locator('#topics a[href="#'+topic+'"]').click();
+  await page.locator('#topics a[aria-current="page"][href="#'+topic+'"]').waitFor();
+  await page.locator('#method').selectOption({index:1});
+  await page.locator('#timeline').press('End');
+  assert.equal(await page.locator('#next').isDisabled(),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+}
+await page.locator('a[data-hub]').click();
+await page.locator('.path-grid').waitFor();
+await page.setViewportSize({width:390,height:844});
 await page.locator('a[href="#languages"]').click();await page.locator('.language-grid').waitFor();assert.equal(await page.locator('.coming-soon').count(),4);assert.equal(await page.locator('.language-path').count(),3);assert.equal(await page.locator('a[href="/tamil.html"]').count(),1);assert.equal(await page.locator('a[href="/kannada.html"]').count(),1);assert.equal(await page.locator('.coming-soon a,.coming-soon button').count(),0);await page.locator('.language-grid a[href="/french.html"]').click();await page.locator('[data-lesson="sound-hello"]').first().click();await page.locator('[data-cards="sound-hello"]').first().click();await page.locator('a[data-hub]').click();await page.locator('#exit[open]').waitFor();await page.locator('#leave').click();await page.waitForURL(/#explore/);await page.locator('.path-grid').waitFor();
 await page.locator('.path-card a[href="/adventures.html"]').click();await page.locator('a[href="/kids.html"]').first().click();await page.locator('[data-setup="daily"]').click();await page.locator('#begin').click();await page.locator('a[data-hub]').click();await page.locator('#leave[open]').waitFor();await page.locator('#stay').click();assert.match(page.url(),/kids/);await page.locator('a[data-hub]').click();await page.locator('#discard').click();await page.locator('.path-grid').waitFor();
 await page.locator('.path-card a[href="/discover.html"]').click();await page.locator('[data-start="preferences"]').click();assert.equal(await page.locator('#begin').isDisabled(),true);assert.equal(await page.locator('#self16').count(),1);await page.locator('a[data-hub]').click();await page.locator('.path-grid').waitFor();
