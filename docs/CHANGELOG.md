@@ -194,3 +194,7 @@ Added a fourth hub activity with four interactive comparisons and eight methods.
 ### 2026-12-30 · Method picker recovery
 
 Both methods are visible as buttons. The page starts with eight worked examples and replaces them only after the player renders. Theme loading is optional. Four Node tests passed and the standalone script switched through all eight methods in a simulated DOM. Live browser and Worker verification remain pending.
+
+## 2026-12-30 — Visual lesson fallback
+
+All four algorithm lessons now include side-by-side diagrams when scripts are unavailable. The standalone edition embeds looping GIFs. The interactive player remains available in script-enabled browsers.
