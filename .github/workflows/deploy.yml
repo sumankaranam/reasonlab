@@ -1,0 +1,36 @@
+name: Deploy ReasonLab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: reasonlab-production
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:auth && git diff --exit-code -- public/vendor
+      - name: Publish existing ReasonLab Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: 3be9cbd0cfad971580e9fa34c82a0b84
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing ReasonLab deployment token"; exit 1; }
+          npm run deploy
+      - name: Verify public lesson
+        run: |
+          for attempt in {1..6}; do
+            if curl -fsSL https://reasonlab.simstart.workers.dev/algorithms.html -o "$RUNNER_TEMP/lesson.html" && grep -q 'id="interactive"' "$RUNNER_TEMP/lesson.html"; then exit 0; fi
+            sleep 5
+          done
+          exit 1

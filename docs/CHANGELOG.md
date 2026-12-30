@@ -203,3 +203,6 @@ All four algorithm lessons now include side-by-side diagrams when scripts are un
 ### 2026-12-30 · Release check
 
 Verified the hub link and visual lesson in 31e1675. All 118 tests passed in a clean checkout. Wrangler packaged 70 static assets in a dry run. The live lesson returned HTTP 404 before deployment.
+
+### 2026-12-31 · Manual release
+GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-specific CLOUDFLARE_API_TOKEN repository secret. Tests, vendor verification and a public lesson check guard the release. Local OAuth timed out. Production verification remains pending.
