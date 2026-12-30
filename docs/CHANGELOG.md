@@ -198,3 +198,8 @@ Both methods are visible as buttons. The page starts with eight worked examples 
 ## 2026-12-30 — Visual lesson fallback
 
 All four algorithm lessons now include side-by-side diagrams when scripts are unavailable. The standalone edition embeds looping GIFs. The interactive player remains available in script-enabled browsers.
+
+
+### 2026-12-30 · Release check
+
+Verified the hub link and visual lesson in 31e1675. All 118 tests passed in a clean checkout. Wrangler packaged 70 static assets in a dry run. The live lesson returned HTTP 404 before deployment.

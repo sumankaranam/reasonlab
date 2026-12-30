@@ -1,6 +1,10 @@
 # Current status and handoff
 
-Updated: 2026-11-16 (Asia/Kolkata).
+Updated: 2026-12-30 (Asia/Kolkata).
+
+## Visual algorithms release
+
+The guest activity hub links to /algorithms.html in main (31e1675). All 118 tests and the Wrangler dry run passed. The public lesson returned HTTP 404 on December 30. Cloudflare authentication is pending. After sign-in, run `npm run deploy` from a clean main checkout, then check the guest hub and all eight methods on the live Worker.
 
 ## Entry points
 
