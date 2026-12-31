@@ -214,4 +214,4 @@ Visual algorithms is live at https://reasonlab.simstart.workers.dev/algorithms.h
 
 ## 2026-12-31 — Three new visual comparisons
 
-Maze escape compares breadth-first and depth-first search. Fastest route compares Dijkstra and A* on weighted grids. Coin change compares greedy and dynamic programming. All 121 tests and the local mobile browser suite passed. Release verification pending.
+Maze escape compares breadth-first and depth-first search. Fastest route compares Dijkstra and A* on weighted grids. Coin change compares greedy and dynamic programming. All 121 tests and the local mobile browser suite passed. GitHub Actions 52979815444 deployed Cloudflare version a1a4b105-3c58-4137-b8e7-bd54fc19866e. Live browser checks advanced all three lessons and switched maze methods.
