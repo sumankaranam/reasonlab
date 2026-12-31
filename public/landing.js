@@ -99,7 +99,7 @@ function render(){
    <div class="path-illustration algorithm-art" aria-hidden="true"><span>3 1 2</span><b>→</b><span>1 2 3</span></div>
    <span class="path-label">ROUTES · SORTING · SEARCH</span>
    <h2>Visual algorithms</h2>
-   <p>Drive a lift, plan a round trip and solve number puzzles. Predict the next step, then see what happens.</p>
+   <p>Escape a maze, drive a lift, plan routes and make change. Predict the next step, then see what happens.</p>
    <a class="primary" href="/algorithms.html">Explore algorithms →</a>
    <small>Four interactive puzzles · No coding needed</small>
  </article></div><aside class="hub-footnote">${user?'Learner progress is saved in this browser. Visit Adult account for optional cloud saving.':'Guest progress is saved in this browser. Signing in opens a separate learning history.'}</aside>`;

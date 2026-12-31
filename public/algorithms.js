@@ -1,3 +1,4 @@
+import {extras} from './extra-lessons.js';
 import {lift,sortSteps,searchSteps,tourSteps} from './algorithm-core.js';
 
 
@@ -53,11 +54,13 @@ const lessons = {
     takeaway:'Binary search needs sorted data. Linear search can work on any list and wins when the first tile is the target.'
   }
 };
+Object.assign(lessons,extras);
 let topic, lesson, example, input, steps, index, timer;
 const buttons = el('method').querySelectorAll('button');
 let method = 0;
 const city = n => String.fromCharCode(65+n);
 function draw(frame) {
+  if (lesson.draw) return lesson.draw(frame);
   if (topic === 'lift') {
     const floors = Array.from({length:8},(_,i)=>8-i);
     return '<div class="building">' + floors.map(n=>'<div class="floor"><b>' + n + '</b><span>' +

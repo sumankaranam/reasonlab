@@ -64,3 +64,10 @@ summary{cursor:pointer;font-weight:700}
 #examples details{padding:15px;margin-top:8px}
 
 .comparison-picture {display:block;width:100%;max-width:940px;height:auto;margin:1rem auto;border-radius:14px}
+
+.payment{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;min-height:46px;align-items:center}
+.payment span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffdc84;color:#51360d;border:3px double #956213}
+#scene progress,.worked progress{max-width:95%;accent-color:#18745d}
+.worked{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));text-align:center;gap:14px}
+.worked article{display:grid;justify-items:center;gap:8px;padding:10px;background:#f5f8fb;color:#142c44;border-radius:14px}
+.worked svg{width:100%;max-width:264px;font:700 18px system-ui}

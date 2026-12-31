@@ -169,3 +169,7 @@ GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-
 ### 2026-12-31 · Production deployment
 
 Visual algorithms is live at https://reasonlab.simstart.workers.dev/algorithms.html. GitHub Actions run 52820543634 passed tests, vendor checks, publishing and the public lesson check. Cloudflare version 516ca9b9-f248-4286-a188-280425ff657e. An independent HTTP GET returned 200 and included the interactive player markup.
+
+## 2026-12-31 — Three new visual comparisons
+
+Maze escape compares breadth-first and depth-first search. Fastest route compares Dijkstra and A* on weighted grids. Coin change compares greedy and dynamic programming. All 121 tests and the local mobile browser suite passed. Release verification pending.

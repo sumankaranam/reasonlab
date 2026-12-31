@@ -10,7 +10,7 @@ await page.locator('#next').click();
 assert.match(await page.locator('#counter').innerText(),/Step 2 of/);
 await page.locator('#back').click();
 await page.setViewportSize({width:320,height:800});
-for (const topic of ['lift','tour','sort','search']) {
+for (const topic of ['lift','tour','sort','search','maze','route','coins']) {
   await page.locator('#topics a[href="#'+topic+'"]').click();
   await page.locator('#topics a[aria-current="page"][href="#'+topic+'"]').waitFor();
   const methods = page.locator('#method button');
