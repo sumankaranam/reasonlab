@@ -4,7 +4,7 @@ Updated: 2026-12-31 (Asia/Kolkata).
 
 ## Visual algorithms release
 
-The guest activity hub links to /algorithms.html in main (31e1675). All 118 tests and the Wrangler dry run passed. The public lesson returned HTTP 404 on December 30. Cloudflare authentication is pending. Run the manual Deploy ReasonLab workflow on main after adding the Worker token, then check the guest hub and all eight methods on the live Worker.
+Visual algorithms is live at https://reasonlab.simstart.workers.dev/algorithms.html. GitHub Actions run 52820543634 passed tests, vendor checks, publishing and the public lesson check. Cloudflare version 516ca9b9-f248-4286-a188-280425ff657e. An independent HTTP GET returned 200 and included the interactive player markup.
 
 ## Entry points
 
@@ -163,4 +163,9 @@ Both methods are visible as buttons. The page starts with eight worked examples 
 All four algorithm lessons now include side-by-side diagrams when scripts are unavailable. The standalone edition embeds looping GIFs. The interactive player remains available in script-enabled browsers.
 
 ### 2026-12-31 · Manual release
-GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-specific CLOUDFLARE_API_TOKEN repository secret. Tests, vendor verification and a public lesson check guard the release. Local OAuth timed out. Production verification remains pending.
+GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-specific CLOUDFLARE_API_TOKEN repository secret. Tests, vendor verification and a public lesson check guard the release. Local OAuth timed out. The release subsequently passed its public check.
+
+
+### 2026-12-31 · Production deployment
+
+Visual algorithms is live at https://reasonlab.simstart.workers.dev/algorithms.html. GitHub Actions run 52820543634 passed tests, vendor checks, publishing and the public lesson check. Cloudflare version 516ca9b9-f248-4286-a188-280425ff657e. An independent HTTP GET returned 200 and included the interactive player markup.

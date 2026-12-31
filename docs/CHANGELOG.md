@@ -205,4 +205,9 @@ All four algorithm lessons now include side-by-side diagrams when scripts are un
 Verified the hub link and visual lesson in 31e1675. All 118 tests passed in a clean checkout. Wrangler packaged 70 static assets in a dry run. The live lesson returned HTTP 404 before deployment.
 
 ### 2026-12-31 · Manual release
-GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-specific CLOUDFLARE_API_TOKEN repository secret. Tests, vendor verification and a public lesson check guard the release. Local OAuth timed out. Production verification remains pending.
+GitHub Actions → Deploy ReasonLab → Run workflow on main. Requires a Worker-specific CLOUDFLARE_API_TOKEN repository secret. Tests, vendor verification and a public lesson check guard the release. Local OAuth timed out. The release subsequently passed its public check.
+
+
+### 2026-12-31 · Production deployment
+
+Visual algorithms is live at https://reasonlab.simstart.workers.dev/algorithms.html. GitHub Actions run 52820543634 passed tests, vendor checks, publishing and the public lesson check. Cloudflare version 516ca9b9-f248-4286-a188-280425ff657e. An independent HTTP GET returned 200 and included the interactive player markup.
