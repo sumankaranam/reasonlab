@@ -100,6 +100,6 @@ Aggregate daily page views and estimated tab visits are collected without child/
 
 ## Welcome and navigation
 
-Start at `/`: choose adult sign-in or guest exploration, then Language learning, Reasoning & memory, Interests & personality, or Visual algorithms. Returning adults and guests in the same tab go to the activity hub. French is available; other language courses are marked Coming soon. Reasoning is at `/kids.html`; existing progress is preserved. Every learning section has guarded navigation back to the hub.
+Start at `/` and choose Reasoning & memory, Language learning, Interests & personality or Visual algorithms directly. French, Tamil and Kannada are available. My learning opens the learner dashboard. Adult sign-in is optional. Reasoning is at `/kids.html`; existing progress is preserved. Every learning section has guarded navigation back to the hub.
 
 Visual algorithms also includes [maze escape](https://reasonlab.simstart.workers.dev/algorithms#maze), fastest route and coin change. Use New example to change the puzzle.

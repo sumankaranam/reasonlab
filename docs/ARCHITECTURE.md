@@ -170,3 +170,5 @@ French adds append-only curriculum in `french-extra-data.js` (48 lessons, eight 
 The activity hub opens `public/algorithms.html`. The shared theme selector and guest navigation work independently of profile storage. The player in `algorithms.js` renders immutable step snapshots from `algorithm-core.js` as floors, SVG routes, bars or tiles. The exact tour is bounded to seven cities. The player pauses when hidden. Practice input and playback live in memory and never contribute to learner assessments or sync.
 
 The shared player imports public/extra-lessons.js for grid exploration and coin change. Each method returns frame snapshots. Static worked diagrams are embedded in algorithms.html for script-free viewing.
+
+The four homepage cards live in public/index.html. public/landing.js reuses their markup on guest and signed-in visits, applies the selected reasoning learner and handles #today, #explore and #languages. public/home.css scopes the homepage layout.

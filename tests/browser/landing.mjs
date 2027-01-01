@@ -3,8 +3,10 @@ const {chromium}=await import('../../work/browser-check/node_modules/playwright/
 const base=process.env.FR_BASE||'http://127.0.0.1:5188';const browser=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH});
 try{
 const context=await browser.newContext({viewport:{width:390,height:844}});await context.addInitScript(()=>localStorage.setItem('reasonlab-usage-optout','true'));const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
-await page.goto(base+'/');await page.locator('#explore-guest').waitFor();assert.equal(await page.locator('.path-card').count(),0);assert.equal(await page.locator('#landing a[href="/account.html"]').count(),1);await page.screenshot({path:'work/landing-welcome-mobile.png',fullPage:true});
-await page.locator('#explore-guest').click();await page.locator('.path-grid').waitFor();assert.equal(await page.locator('.path-grid .path-card').count(),4);await page.reload();await page.locator('.path-grid').waitFor();
+await page.goto(base+'/');await page.locator('#explore-guest').waitFor();assert.equal(await page.locator('.path-card').count(),4);assert.equal(await page.locator('#account-link').count(),1);await page.screenshot({path:'work/landing-welcome-mobile.png',fullPage:true});
+assert.deepEqual(await page.locator('.home-grid a').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),['/adventures.html','#languages','/discover.html','/algorithms.html']);
+await page.locator('#explore-guest').click();
+await page.locator('#today-title').waitFor();await page.locator('.path-grid').waitFor();assert.equal(await page.locator('.path-grid .path-card').count(),4);await page.reload();await page.locator('.path-grid').waitFor();
 await page.locator('a[href="/algorithms.html"]').click();
 await page.locator('#next').click();
 assert.match(await page.locator('#counter').innerText(),/Step 2 of/);
@@ -30,5 +32,5 @@ await page.locator('.path-card a[href="/discover.html"]').click();await page.loc
 await page.setViewportSize({width:320,height:844});for(const theme of ['classic','unicorn','racing','fairytale','space','ocean']){await page.locator('#learning-theme').selectOption(theme);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}await page.screenshot({path:'work/landing-hub-mobile.png',fullPage:true});
 await context.route('**/auth-client.js',r=>r.fulfill({contentType:'text/javascript',body:`export const authConfig={googleEnabled:true,emailEnabled:false},configured=true,initializationError=null;export const service={user:async()=>({id:'11111111-1111-4111-8111-111111111111',email:'adult@example.test'}),signOut:async()=>{}};export const onAccountChange=()=>{};`}));await page.evaluate(()=>sessionStorage.removeItem('reasonlab-explore'));await page.goto(base+'/');await page.getByText('YOUR LEARNING HOME',{exact:true}).waitFor();assert.equal(await page.locator('#explore-guest').count(),0);assert.equal(await page.locator('#child-signout').count(),1);
 const blocked=await browser.newContext();await blocked.addInitScript(()=>{Storage.prototype.getItem=()=>{throw Error('blocked')};Storage.prototype.setItem=()=>{throw Error('blocked')};});const p=await blocked.newPage();await p.goto(base+'/');await p.locator('#explore-guest').click();await p.locator('.path-grid').waitFor();await blocked.close();
-assert.deepEqual(errors,[]);console.log('PASS welcome/guest return, three activity paths, language availability, French resume exit, reasoning discard guard, age gate, signed-in hub, storage failure and all-theme 320px layouts. Auth mocked.');
+assert.deepEqual(errors,[]);console.log('PASS welcome/guest return, four activity paths, language availability, French resume exit, reasoning discard guard, age gate, signed-in hub, storage failure and all-theme 320px layouts. Auth mocked.');
 }finally{await browser.close();}

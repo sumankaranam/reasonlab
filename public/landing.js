@@ -4,9 +4,10 @@ import {service,onAccountChange} from './auth-client.js';
 import {showChildHeader} from './child-profile-ui.js';
 import {readLearningToday,saveSelectedLearner,selectedLearner} from './today-core.js';
 import {readProfiles} from './child-profiles.js';
-import {themeScene,readTheme} from './themes.js';
+
 const app=document.querySelector('#landing');let user=null,warning='',identityVersion=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const home=app.innerHTML;
 function guestChosen(){try{return sessionStorage.getItem('reasonlab-explore')==='yes';}catch{return false;}}
 
 function gardenPlant({goal,grown},index){
@@ -43,10 +44,10 @@ function courseRow(course){
 function learningToday(current,profiles){
  const profile=profiles[current],today=readLearningToday(window.localStorage,user?.id||null,current);
  const {next,garden,activityCount,earnedBadges,completedAdventures,dailyComplete,reasoningHref}=today;
- return `<section class="today" aria-labelledby="today-title">
+ return `<section id="today" class="today" aria-labelledby="today-title">
   <div class="today-heading">
    <div><div class="eyebrow">${user?'YOUR LEARNING HOME':'EXPLORE AS A GUEST'}</div>
-   <h1 id="today-title">My Learning <em>Today</em></h1>
+   <h2 id="today-title">My Learning <em>Today</em></h2>
    <p>${profile?`Welcome, ${esc(profile.name)}!`:`Welcome, Learner ${current}!`} Pick up where you left off or try something new.</p></div>
    <div class="today-learner"><label for="today-learner">Learner</label><select id="today-learner">${[1,2,3].map(n=>`<option value="${n}"${n===current?' selected':''}>${esc(profiles[n]?.name||`Learner ${n}`)}</option>`).join('')}</select></div>
   </div>
@@ -87,24 +88,30 @@ function learningToday(current,profiles){
 }
 
 function render(){
+ document.body.classList.toggle('home-view',location.hash!=='#languages');
  const current=selectedLearner(window.localStorage,user?.id||null);showChildHeader(user,current,fn=>fn(),service);document.querySelector('#account-link').textContent=user?'Adult account':'Adult sign in';app.after(document.querySelector('#theme-dock'));
- const hub=!!user||guestChosen()||['#explore','#languages'].includes(location.hash);if(hub){try{sessionStorage.setItem('reasonlab-explore','yes');}catch{}}
+ const hub=!!user||guestChosen()||['#explore','#languages','#today'].includes(location.hash);if(hub){try{sessionStorage.setItem('reasonlab-explore','yes');}catch{}}
  const profiles=readProfiles(user?.id||null);
  const learnerQuery=current===1?"":`?learner=${current}`;
  if(location.hash==='#languages'){
  app.innerHTML=`<section class="hub-heading"><a class="text-btn" href="#explore">← All activities</a><div class="eyebrow">LANGUAGE ADVENTURES</div><h1>A new language.<br><em>A new way to say hello.</em></h1><p>Start with words and pictures, then build toward small conversations.</p></section><div class="language-grid"><article class="path-card language-path"><span class="path-symbol" aria-hidden="true">Bonjour!</span><span class="path-label">AVAILABLE NOW</span><h2>French</h2><p>${frenchLessons.length} lessons, picture flashcards, pronunciation and guided conversations. Start at the beginning or resume your journey.</p><a class="primary" href="/french.html${learnerQuery}">Open French →</a></article>${[['Tamil','தமிழ்','tamil'],['Kannada','ಕನ್ನಡ','kannada']].map(([name,script,path])=>`<article class="path-card language-path"><span class="path-symbol" aria-hidden="true">${script}</span><span class="path-label">AVAILABLE NOW</span><h2>${name}</h2><p>${courses[path==='tamil'?'ta':'kn'].lessons.length} lessons with picture cards, pronunciation guides and everyday conversations. Save your place and learn at your pace.</p><a class="primary" href="/${path}.html${learnerQuery}">Open ${name} →</a></article>`).join('')}${['Spanish','German','Hindi','Japanese'].map(name=>`<article class="path-card coming-soon"><span class="path-label">COMING SOON</span><h2>${name}</h2><p>More language adventures are on the way. This course is not available yet.</p></article>`).join('')}</div><p class="hub-footnote">Instructions are in English. ${user?"Visit Adult account for optional cloud saving.":"Guest progress is saved in this browser."}</p>`;
- }else if(hub){
- app.innerHTML=`${learningToday(current,profiles)}<h2 class="today-path-heading">Explore all activities</h2><div class="path-grid"><article class="path-card"><div class="path-illustration" aria-hidden="true"><span>Bonjour!</span><span>Hola!</span><b>あ</b></div><span class="path-label">WORDS · LISTENING · CONVERSATION</span><h2>Language learning</h2><p>Learn with pictures, voices and small conversations. French, Tamil and Kannada are ready to explore.</p><a class="primary" href="#languages">Choose a language →</a><small>Beginner-friendly · Learn at your pace</small></article><article class="path-card"><div class="path-illustration puzzle-art" aria-hidden="true"><span>3</span><span>6</span><b>?</b></div><span class="path-label">PATTERNS · LOGIC · MEMORY</span><h2>Reasoning & memory</h2><p>Explore four puzzle worlds: patterns, logic stories, visual reasoning and memory. Try daily adventures and a weekly challenge.</p><a class="primary" href="/adventures.html${learnerQuery}">Explore reasoning →</a><small>Grades 1–10 · Practice, not a clinical IQ score</small></article><article class="path-card"><div class="path-illustration discovery-art" aria-hidden="true"><span>✦</span><span>♡</span><b>?</b></div><span class="path-label">INTERESTS · PREFERENCES · POSSIBILITIES</span><h2>Interests & personality</h2><p>Discover activities you enjoy, explore possible careers, and find ideas for family conversations.</p><a class="primary" href="/discover.html">Explore interests →</a><small>Interests: Grades 1–10 · Personality reflection: ages 16+</small></article>
- <article class="path-card">
-   <div class="path-illustration algorithm-art" aria-hidden="true"><span>3 1 2</span><b>→</b><span>1 2 3</span></div>
-   <span class="path-label">ROUTES · SORTING · SEARCH</span>
-   <h2>Visual algorithms</h2>
-   <p>Escape a maze, drive a lift, plan routes and make change. Predict the next step, then see what happens.</p>
-   <a class="primary" href="/algorithms.html">Explore algorithms →</a>
-   <small>Four interactive puzzles · No coding needed</small>
- </article></div><aside class="hub-footnote">${user?'Learner progress is saved in this browser. Visit Adult account for optional cloud saving.':'Guest progress is saved in this browser. Signing in opens a separate learning history.'}</aside>`;
  }else{
- app.innerHTML=`<section class="welcome"><div class="welcome-copy"><div class="eyebrow">Little steps. Wonderful discoveries.</div><h1>A world of learning.<br><em>A place for every curious mind.</em></h1><p>Meet a new language, solve a playful puzzle, or discover what sparks your interest.</p><div class="entry-actions"><a class="primary" href="/account.html">Adult sign in →</a><a class="secondary" href="#explore" id="explore-guest">Explore as a guest →</a></div><p class="small">Children don’t need an email account. You can explore for free.</p>${warning?`<p role="status">${esc(warning)}</p>`:''}</div><div class="welcome-picture" aria-hidden="true">${themeScene(readTheme())}<span>A little curiosity goes a long way.</span></div></section><section class="welcome-preview" aria-label="What you can explore"><div><b>Say hello to a new language</b><p>Pictures, listening and friendly conversations.</p></div><div><b>Give your curiosity a workout</b><p>Daily patterns, logic and memory adventures.</p></div><div><b>Find what sparks your interest</b><p>Activities and ideas for growing minds.</p></div></section><p class="hub-footnote">Sign-in is managed by adults. Learning progress stays on this device; no child email is needed.</p>`;
+   app.innerHTML=home;
+   app.querySelector('a[href="/adventures.html"]').href='/adventures.html'+learnerQuery;
+   if(user) app.querySelector('.home-intro p').textContent='Choose an activity or pick up where you left off in My learning.';
+   if(hub){
+     app.insertAdjacentHTML('beforeend',learningToday(current,profiles));
+   }else{
+     const resume=document.createElement('p');
+     resume.className='home-resume';
+     resume.innerHTML='Been here before? <a href="#today" id="explore-guest">See my learning on this device →</a>';
+     app.append(resume);
+     if(warning){const message=document.createElement('p');message.textContent=warning;app.append(message);}
+   }
+   const note=document.createElement('aside');
+   note.className='hub-footnote';
+   note.textContent=user?'Learner progress is saved in this browser. Visit Adult account for optional cloud saving.':'Guest progress stays in this browser. Adults can sign in for a separate learning history.';
+   app.append(note);
  }
 }
 app.addEventListener('change', event=>{
@@ -122,6 +129,15 @@ app.addEventListener('change', event=>{
  }
 });
 window.addEventListener('pageshow',event=>{if(event.persisted)void refresh();});
-window.addEventListener('hashchange',()=>{if(location.hash==='#theme-dock')return;render();const h=app.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);});
+window.addEventListener('hashchange',()=>{if(location.hash==='#theme-dock')return;render();focusPage();});
 async function refresh(){const run=++identityVersion;try{const next=await service.user();if(run!==identityVersion)return;user=next;warning='';}catch{if(run!==identityVersion)return;user=null;warning='We could not verify your account. You can still explore as a guest.';}render();}
-render();await refresh();onAccountChange(()=>{void refresh();});
+function focusPage(){
+ const target=app.querySelector(location.hash==='#today'?'#today-title':'h1');
+ if(!target)return;
+ target.tabIndex=-1;
+ target.focus({preventScroll:true});
+ if(location.hash==='#today')target.scrollIntoView({block:'start'});
+ else window.scrollTo(0,0);
+}
+render();await refresh();
+if(location.hash==='#today')focusPage();onAccountChange(()=>{void refresh();});
