@@ -183,3 +183,5 @@ GitHub Actions 53097216606 deployed Cloudflare version 1f80a735-ecb0-479a-98c1-a
 ## 2027-01-01 - Visual Maths
 
 Added four interactive diagrams with sliders, playback, reset and step-by-step explanations. Open /maths from the homepage to explore sphere volume, (x+y)^2, circle area and Pythagoras. All 124 Node tests passed. Local Chrome checks passed for tests/browser/maths.mjs at 320px and tests/browser/landing.mjs with mocked authentication.
+
+GitHub Actions 53165064457 deployed 6c47c37 as Cloudflare version 6623420b-fd0a-4992-9b25-861035e26117. CI passed. Verified the public homepage link and all four topic results. Increasing sphere slices from 12 to 80 reduced the displayed error from 0.347% to 0.008%.
