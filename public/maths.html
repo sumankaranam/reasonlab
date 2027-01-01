@@ -15,7 +15,28 @@
 <main>
 <h1>Visual <em>maths</em></h1>
 <nav id="topics" aria-label="Maths topics">
-<a href="#sphere">Sphere volume</a><a href="#square">(x + y)²</a><a href="#circle">Circle area</a><a href="#pythagoras">Pythagoras</a>
+<label for="lesson">Choose a lesson</label>
+<select id="lesson">
+<optgroup label="Geometry">
+<option value="sphere">Sphere volume</option>
+<option value="solids">Cone &amp; pyramid</option>
+<option value="circle">Circle area</option>
+<option value="pythagoras">Pythagoras</option>
+</optgroup>
+<optgroup label="Numbers &amp; chance">
+<option value="fractions">Equivalent fractions</option>
+<option value="probability">Dice probability</option>
+</optgroup>
+<optgroup label="Algebra">
+<option value="square">(x + y)²</option>
+<option value="quadratics">Quadratic equations</option>
+</optgroup>
+<optgroup label="Angles &amp; change">
+<option value="trig">Sine &amp; cosine</option>
+<option value="calculus">Slope &amp; derivatives</option>
+</optgroup>
+</select>
+<a id="prev" href="#calculus">← Previous</a><span id="position"></span><a id="next" href="#solids">Next →</a>
 </nav>
 <section class="studio">
 <div class="board">

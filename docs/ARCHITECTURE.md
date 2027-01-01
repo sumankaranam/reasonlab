@@ -176,3 +176,5 @@ The four homepage cards live in public/index.html. public/landing.js reuses thei
 ## Visual Maths
 
 The fifth homepage card opens /maths. public/maths.html and maths.css provide the shared lesson layout. maths.js handles SVG rendering, playback and hash navigation (#sphere, #square, #circle, #pythagoras). maths-model.js contains the pure geometry functions. All calculations run locally without account data or server changes. Sphere estimates use midpoint discs and display the exact volume separately.
+
+The grouped select in maths.html orders the ten lessons. maths.js synchronizes the hash, adjacent links and controls. maths-more.js supplies six additional SVG lessons using the shared drawing helpers and maths-model.js. Dice use exact enumeration. The derivative lesson plays backwards to approach zero gap and hides the undefined secant at zero.

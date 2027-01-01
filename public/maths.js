@@ -6,7 +6,9 @@ const label=(x,y,t,size=17)=>`<text x="${x}" y="${y}" text-anchor="middle" domin
 const poly=(p,c)=>`<polygon points="${p}" fill="${c}" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
 const line=(x,y,u,v)=>`<path d="M${x} ${y} L${u} ${v}" fill="none" stroke="${ink}" stroke-width="2"/>`;
 const box=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${ink}" stroke-width="1.5"/>`;
+import {moreLessons} from './maths-more.js';
 const topics={
+ ...moreLessons({ink,mint,blue,gold,rose,label,poly,line,box,fmt}),
  sphere:{
   title:'How do circles build a sphere?',formula:'V = ⁴⁄₃ πR³',
   controls:[['Sphere radius R',1,10,5],['Number of slices',2,80,12],['Highlighted slice',1,12,6]],animate:2,
@@ -110,10 +112,12 @@ function choose(){
  const hash=location.hash.slice(1);
  const key=Object.hasOwn(topics,hash)?hash:'sphere';
  lesson=topics[key];
- for(const link of el('topics').children){
-  if(link.hash==='#'+key)link.setAttribute('aria-current','page');
-  else link.removeAttribute('aria-current');
- }
+ const menu=el('lesson');
+ menu.value=key;
+ const i=menu.selectedIndex,n=menu.length;
+ el('prev').href='#'+menu.options[(i+n-1)%n].value;
+ el('next').href='#'+menu.options[(i+1)%n].value;
+ el('position').textContent=(i+1)+' of '+n;
  el('question').textContent=lesson.title;
  el('formula').textContent=lesson.formula;
  el('why').innerHTML=lesson.why.map(t=>'<li>'+t+'</li>').join('');
@@ -123,6 +127,10 @@ function choose(){
  values.forEach((_,i)=>el('v'+i).oninput=e=>{
   pause();
   values[i]=+e.target.value;
+  if(key==='fractions'&&i===1){
+   values[0]=Math.min(values[0],values[1]);
+   el('v0').max=values[1];
+  }
   if(key==='sphere'&&i===1){
    values[2]=Math.ceil(values[1]/2);
    el('v2').max=values[1];
@@ -135,15 +143,17 @@ function choose(){
 el('play').onclick=()=>{
  if(timer)return pause();
  const i=lesson.animate,lo=+el('v'+i).min,hi=+el('v'+i).max;
- values[i]=lo;
+ const dir=lesson.reverse?-1:1;
+ values[i]=dir===1?lo:hi;
  update();
  el('play').textContent='Ⅱ Pause';
  timer=setInterval(()=>{
-  values[i]++;
+  values[i]+=dir;
   update();
-  if(values[i]===hi)pause();
+  if(values[i]===(dir===1?hi:lo))pause();
  },Math.max(35,Math.floor(3600/(hi-lo))));
 };
+el('lesson').onchange=e=>{location.hash=e.target.value};
 el('reset').onclick=choose;
 window.addEventListener('hashchange',choose);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});

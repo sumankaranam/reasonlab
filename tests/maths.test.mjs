@@ -34,3 +34,47 @@ test('rearranged sectors retain area and approach rectangle dimensions',()=>{
   last=n*w;
  }
 });
+
+import {solid,equivalent,dice,unit,roots,slopes} from '../public/maths-model.js';
+
+test('cone and square pyramid share slice areas and volume',()=>{
+ const {base,side,section,volume}=solid(3,5,50);
+ assert.ok(Math.abs(side**2-9*Math.PI)<1e-10);
+ assert.equal(section,base/4);
+ assert.ok(Math.abs(volume-15*Math.PI)<1e-10);
+ assert.equal(solid(3,5,0).section,0);
+ assert.equal(solid(3,5,100).section,base);
+});
+test('splitting a strip preserves every allowed fraction',()=>{
+ for(let d=1;d<=10;d++)for(let n=0;n<=d;n++)for(let k=1;k<=5;k++){
+  const [a,b]=equivalent(n,d,k);
+  assert.equal(b,k*d);
+  assert.equal(a*d,n*b);
+ }
+});
+test('dice totals partition the 36 equally likely ordered outcomes',()=>{
+ const rows=Array.from({length:11},(_,i)=>dice(i+2));
+ assert.deepEqual(rows.map(r=>r.length),[1,2,3,4,5,6,5,4,3,2,1]);
+ assert.equal(new Set(rows.flat().map(String)).size,36);
+});
+test('unit circle coordinates agree at all four cardinal angles',()=>{
+ [[1,0],[0,1],[-1,0],[0,-1],[1,0]].forEach(([x,y],i)=>{
+  const [u,v]=unit(i*90);
+  assert.ok(Math.hypot(u-x,v-y)<1e-10);
+ });
+});
+test('quadratic solutions include both, repeated and absent roots',()=>{
+ assert.deepEqual(roots(1,-4),[-1,3]);
+ assert.deepEqual(roots(-2,0),[-2]);
+ assert.deepEqual(roots(0,1),[]);
+});
+test('secant slopes approach the tangent from positive gaps',()=>{
+ for(let x=-2;x<=2;x++){
+  for(const d of [2,1,.01]){
+   const {secant,tangent}=slopes(x,d);
+   assert.ok(Math.abs(secant-((x+d)**2-x*x)/d)<1e-10);
+   assert.ok(Math.abs(secant-tangent-d)<1e-10);
+  }
+  assert.equal(slopes(x,0).tangent,2*x);
+ }
+});

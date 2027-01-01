@@ -4,7 +4,7 @@ Mobile-friendly visual maths, algorithms, reasoning, French/Tamil/Kannada learni
 
 ## Features
 
-- [Visual Maths](https://reasonlab.simstart.workers.dev/maths) lets learners slice a sphere, expand (x+y)^2, rearrange a circle and prove the Pythagorean theorem.
+- [Visual Maths](https://reasonlab.simstart.workers.dev/maths) offers ten interactive lessons in geometry, fractions, probability, algebra, trigonometry and introductory calculus.
 
 - Visual algorithms at `/algorithms.html` lets learners compare lift scheduling, travelling salesman tours, sorting and searching one step at a time.
 
