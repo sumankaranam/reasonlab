@@ -189,3 +189,5 @@ GitHub Actions 53165064457 deployed 6c47c37 as Cloudflare version 6623420b-fd0a-
 ## 2027-01-01 - Ten Visual Maths lessons
 
 Added #solids, #fractions, #probability, #trig, #quadratics and #calculus to /maths. The grouped picker and Previous/Next preserve the original four deep links. Local Chrome passed all ten lessons at 320px plus the landing suite with mocked authentication. Run node --test tests/*.test.mjs to check the geometry, probability and algebra models.
+
+All 130 Node tests and CI passed. GitHub Actions 53166905233 deployed c98a939 as Cloudflare version bcf11b97-bfb5-47c3-9749-4c78dd5ac811. Verified all six new public lessons, including the 25% halfway section and six ordered pairs totalling seven.
