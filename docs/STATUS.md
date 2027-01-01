@@ -177,3 +177,5 @@ Maze escape compares breadth-first and depth-first search. Fastest route compare
 ## 2027-01-01 · Public homepage
 
 Four illustrated activity links appear immediately. My learning opens personal progress below the choices. Language shortcuts stay on the course picker. All 121 tests passed, plus local landing and learner dashboard tests with mocked adult authentication.
+
+GitHub Actions 53097216606 deployed Cloudflare version 1f80a735-ecb0-479a-98c1-a13989dbdb47. Verified all four live card links and browser back navigation. The local six-theme suite passed.
