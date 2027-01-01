@@ -172,3 +172,7 @@ The activity hub opens `public/algorithms.html`. The shared theme selector and g
 The shared player imports public/extra-lessons.js for grid exploration and coin change. Each method returns frame snapshots. Static worked diagrams are embedded in algorithms.html for script-free viewing.
 
 The four homepage cards live in public/index.html. public/landing.js reuses their markup on guest and signed-in visits, applies the selected reasoning learner and handles #today, #explore and #languages. public/home.css scopes the homepage layout.
+
+## Visual Maths
+
+The fifth homepage card opens /maths. public/maths.html and maths.css provide the shared lesson layout. maths.js handles SVG rendering, playback and hash navigation (#sphere, #square, #circle, #pythagoras). maths-model.js contains the pure geometry functions. All calculations run locally without account data or server changes. Sphere estimates use midpoint discs and display the exact volume separately.

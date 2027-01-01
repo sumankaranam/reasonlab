@@ -221,3 +221,7 @@ Maze escape compares breadth-first and depth-first search. Fastest route compare
 Four illustrated activity links appear immediately. My learning opens personal progress below the choices. Language shortcuts stay on the course picker. All 121 tests passed, plus local landing and learner dashboard tests with mocked adult authentication.
 
 GitHub Actions 53097216606 deployed Cloudflare version 1f80a735-ecb0-479a-98c1-a13989dbdb47. Verified all four live card links and browser back navigation. The local six-theme suite passed.
+
+## 2027-01-01 - Visual Maths
+
+Added four interactive diagrams with sliders, playback, reset and step-by-step explanations. Open /maths from the homepage to explore sphere volume, (x+y)^2, circle area and Pythagoras. All 124 Node tests passed. Local Chrome checks passed for tests/browser/maths.mjs at 320px and tests/browser/landing.mjs with mocked authentication.

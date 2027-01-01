@@ -1,8 +1,10 @@
 # ReasonLab
 
-Mobile-friendly reasoning, French/Tamil/Kannada learning and interest exploration for Grades 1–10. Live: https://reasonlab.simstart.workers.dev
+Mobile-friendly visual maths, algorithms, reasoning, French/Tamil/Kannada learning and interest exploration for Grades 1–10. Live: https://reasonlab.simstart.workers.dev
 
 ## Features
+
+- [Visual Maths](https://reasonlab.simstart.workers.dev/maths) lets learners slice a sphere, expand (x+y)^2, rearrange a circle and prove the Pythagorean theorem.
 
 - Visual algorithms at `/algorithms.html` lets learners compare lift scheduling, travelling salesman tours, sorting and searching one step at a time.
 

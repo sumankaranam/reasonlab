@@ -47,3 +47,6 @@
 
 .home-view #theme-dock .language-choice{display:none}
 .home-grid~.hub-footnote{text-align:center}
+
+.maths-home{--tone:#e1f3f6;--accent:#17566a}
+@media(min-width:841px){.home-grid .maths-home{grid-column:1/-1;grid-template-columns:11% 1fr;gap:2.5%}}

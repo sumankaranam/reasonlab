@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="classic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Visual maths · ReasonLab</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="maths.css">
+<script type="module" src="maths.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="logo">r.</span>ReasonLab</a><nav><a href="/#explore">← All activities</a></nav></header>
+<main>
+<h1>Visual <em>maths</em></h1>
+<nav id="topics" aria-label="Maths topics">
+<a href="#sphere">Sphere volume</a><a href="#square">(x + y)²</a><a href="#circle">Circle area</a><a href="#pythagoras">Pythagoras</a>
+</nav>
+<section class="studio">
+<div class="board">
+<h2 id="question">How do circles build a sphere?</h2>
+<svg id="diagram" viewBox="0 0 420 320" role="img" aria-label="Horizontal circular slices through a sphere">
+<circle cx="210" cy="160" r="130" fill="#d6eee8" stroke="#186654"/>
+<g fill="none" stroke="#277b68" stroke-width="2">
+<ellipse cx="210" cy="70" rx="94" ry="20"/><ellipse cx="210" cy="115" rx="122" ry="26"/>
+<ellipse cx="210" cy="160" rx="130" ry="28" fill="#ffd17a"/>
+<ellipse cx="210" cy="205" rx="122" ry="26"/><ellipse cx="210" cy="250" rx="94" ry="20"/>
+</g></svg>
+<div id="caption">Circular slices are widest at the centre and shrink towards the poles.</div>
+</div>
+<div class="panel">
+<div class="kicker">THE FORMULA</div>
+<div id="formula">V = ⁴⁄₃ πR³</div>
+<div id="controls"></div>
+<div class="buttons" hidden id="buttons"><button id="play">▶ Play</button><button id="reset">Reset</button></div>
+<div id="result"></div>
+</div>
+</section>
+<section class="proof"><h2>Why it works</h2><ol id="why"><li>A circle of radius r has area πr².</li><li>Multiply by the thickness of a thin slice to estimate its volume.</li><li>Add the volumes from the bottom to the top. Thinner slices give a closer estimate.</li></ol></section>
+<noscript>Enable JavaScript to change the diagram and explore the other formulas.</noscript>
+</main>
+<footer><a href="/#explore">All activities</a><a href="/usage-privacy.html">Usage &amp; privacy</a></footer>
+</body></html>
