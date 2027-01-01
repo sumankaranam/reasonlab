@@ -195,3 +195,5 @@ All 130 Node tests and CI passed. GitHub Actions 53166905233 deployed c98a939 as
 ## 2027-01-01 - Owner statistics, discovery and gravity
 
 Added /stats, /lessons, /science and individual canonical maths and algorithm routes. The home page now includes a daily question and six activities. Use npm run dev or npm run deploy to build the lesson directory and sitemap. All 135 Node checks passed, including local SQLite aggregation and owner access rules. Local Chrome checked all 18 lesson URLs at 320px and the six-card landing page. The owner dashboard used a simulated session. Live Google owner access and search indexing require separate verification.
+
+Cloudflare version 1cc86ed8-f1b3-42ce-a151-11d91afd59b7 (Actions 53172279191) published the dashboard, challenge and simulation pages. Checked the live signed-out gate, maths and algorithm pages, gravity playback and aggregate D1 counts. These production checks contributed test traffic. Expanded the next sitemap build to include six additional learning sections. Search Console verification and indexing are separate steps.

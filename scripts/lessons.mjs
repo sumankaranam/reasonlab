@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {catalog,area,urlFor} from '../public/catalog.js';
 const host='https://reasonlab.simstart.workers.dev';
-const routes=['/','/maths','/algorithms','/lessons'];
+const routes=['/','/maths','/algorithms','/lessons','/adventures','/kids','/french','/tamil','/kannada','/discover'];
 const pages={};
 let links='';
 for(const [id,slug,title,description,question,answer] of catalog){
