@@ -41,7 +41,7 @@ try {
   await page.goto(base + '/');
   await page.locator('#explore-guest').click();
   await page.getByRole('heading', {name: 'My Learning Today'}).waitFor();
-  assert.equal(await page.locator('.path-grid .path-card').count(),5);
+  assert.equal(await page.locator('.path-grid .path-card').count(),6);
   assert.equal(await page.locator('.today-plants .grown').count(), 0);
   const learner = page.getByLabel('Learner', {exact: true});
   await learner.selectOption('3');

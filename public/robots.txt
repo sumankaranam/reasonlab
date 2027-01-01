@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reasonlab.simstart.workers.dev/sitemap.xml

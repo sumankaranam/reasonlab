@@ -4,6 +4,9 @@ Mobile-friendly visual maths, algorithms, reasoning, French/Tamil/Kannada learni
 
 ## Features
 
+- [All simulations](https://reasonlab.simstart.workers.dev/lessons) includes maths, algorithms and a gravity lab. Run npm run dev to generate lesson pages and the sitemap locally.
+- The [owner dashboard](https://reasonlab.simstart.workers.dev/stats) requires the report owner's verified Google sign-in in the same tab.
+
 - [Visual Maths](https://reasonlab.simstart.workers.dev/maths) offers ten interactive lessons in geometry, fractions, probability, algebra, trigonometry and introductory calculus.
 
 - Visual algorithms at `/algorithms.html` lets learners compare lift scheduling, travelling salesman tours, sorting and searching one step at a time.

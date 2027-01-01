@@ -66,3 +66,9 @@ This owner report does not enable advertising, marketing email, child profiling,
 Landing update: root loads count as hub; reasoning now lives at `/kids.html`. Existing pre-hub root counts remain kids. Migration `0002_hub_usage.sql` adds a separate hub table and the `usage_totals` union view without changing old totals. Both counters are retained for about 90 days.
 
 Tamil/Kannada release: migration `0003_language_usage.sql` adds course counters to the report view and 90-day retention. It preserves existing counters. Apply all migrations with `wrangler d1 migrations apply reasonlab-usage --remote`; the existing migrations are idempotent. Sender and registration setup above remain required.
+
+## Owner dashboard update (January 2027)
+
+Open /stats after signing in under Adult account in the same tab with the report recipient's verified Google account. No email sender is needed for this view. Use the exclusion checkbox on each test browser or opt out at /usage-privacy before testing. Prior counts cannot be separated. Automated browsers skip recording.
+
+The dashboard combines usage_totals and the new lab_counts table, including maths, algorithms and science. The earlier SQL examples only query legacy counters. A start is a simulation interaction and an end is a final frame. Neither measures learning mastery. Seconds count visible time, capped at 30 minutes per opening. The last visit date stays on the browser for estimating first, same-day or later visits. No exact unique or geographic counts are collected. Source and simulation indicators have no historical backfill.

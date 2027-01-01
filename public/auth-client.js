@@ -19,3 +19,9 @@ export const service={...baseService,
 export const configured=validConfig(authConfig)&&!!client;
 export {authConfig,initializationError};
 export function onAccountChange(callback){return client?.auth.onAuthStateChange((event,session)=>callback(event,session?.user||null));}
+
+export async function ownerStats(){
+ const session=(await client?.auth.getSession())?.data?.session;
+ if(!session)return {status:401};
+ return fetch('/api/stats',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store',redirect:'error'});
+}

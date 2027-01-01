@@ -45,3 +45,5 @@ ol{gap:0}
  #topics label,#lesson{flex:1 0 100%;width:100%}
  #topics a{padding:10px}
 }
+
+#more-lessons{margin:24px 0}#more-lessons a,main details summary{color:var(--theme-accent);font-weight:650}main details summary{cursor:pointer;padding:12px 0}

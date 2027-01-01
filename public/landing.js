@@ -7,6 +7,10 @@ import {readProfiles} from './child-profiles.js';
 
 const app=document.querySelector('#landing');let user=null,warning='',identityVersion=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+import {catalog,urlFor} from './catalog.js';
+const daily=catalog[Math.floor((Date.now()+19800000)/86400000)%catalog.length];
+app.querySelector('#daily-question').textContent=daily[4];
+app.querySelector('#daily-link').href=urlFor(daily[0]);
 const home=app.innerHTML;
 function guestChosen(){try{return sessionStorage.getItem('reasonlab-explore')==='yes';}catch{return false;}}
 

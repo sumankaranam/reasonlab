@@ -178,3 +178,9 @@ The four homepage cards live in public/index.html. public/landing.js reuses thei
 The fifth homepage card opens /maths. public/maths.html and maths.css provide the shared lesson layout. maths.js handles SVG rendering, playback and hash navigation (#sphere, #square, #circle, #pythagoras). maths-model.js contains the pure geometry functions. All calculations run locally without account data or server changes. Sphere estimates use midpoint discs and display the exact volume separately.
 
 The grouped select in maths.html orders the ten lessons. maths.js synchronizes the hash, adjacent links and controls. maths-more.js supplies six additional SVG lessons using the shared drawing helpers and maths-model.js. Dice use exact enumeration. The derivative lesson plays backwards to approach zero gap and hides the undefined secant at zero.
+
+## Simulation directory and usage dashboard
+
+public/catalog.js owns the 18 descriptions, examples, challenges and clean routes. scripts/lessons.mjs runs before serving locally or deploying and generates the directory, sitemap and lesson pages from the existing players. The original /maths and /algorithms hash URLs still work. public/gravity.js supplies vacuum free fall. The daily question rotates by India date.
+
+worker/stats.js validates an existing Supabase session against the user endpoint, requiring the confirmed report owner and matching verified Google identity. Only GET /api/stats can return aggregate rows. public/stats.html is an empty public shell with noindex. The new lab_counts aggregate table is created on demand alongside usage_totals, with the same daily cleanup. Signals share fixed counters and are excluded from page totals. Simulation names, time spent, source classes and browser recurrence are aggregates only. No lesson answers or identifiers are submitted. Public counters are estimates and can be spoofed.

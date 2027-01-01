@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ReasonLab · Owner dashboard</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#163834;background:#f3f7f6;margin:0}main{max-width:1050px;margin:auto;padding:4vw}header,.flex{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}a{color:#126956}h1{letter-spacing:-1px;font-size:36px;margin:20px 0}h2{font-size:19px;margin:0 0 12px}section,.tile{background:white;border:1px solid #d8e5e1;border-radius:18px;padding:20px;margin-bottom:16px;overflow:auto}select,button{font:inherit;border:1px solid #a1c0b6;background:white;border-radius:9px;padding:9px;color:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.tile{font-size:14px}.tile b{display:block;font-size:30px}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:9px;border-bottom:1px solid #edf2f1}td:first-child,th:first-child{text-align:left}#trend{display:flex;height:155px;gap:2px;align-items:end;border-bottom:1px solid #c9deda}#trend div{flex:1;display:flex;height:100%;align-items:end;justify-content:center}i{display:block;width:44%;max-width:26px;background:#207d73;border-radius:3px 3px 0 0}i+i{background:#ecad45}small,p{color:#47655f}summary{cursor:pointer}label{display:block;margin:14px 0}
+</style>
+<main><header><a href="/">ReasonLab</a><a href="/account.html">Adult account</a></header>
+<div class="flex"><h1>Site activity</h1><select id="range" aria-label="Period"><option value="1">Today</option><option value="7">Last 7 days</option><option selected value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+<p id="message" role="status">Checking owner access…</p>
+<div hidden id="report">
+<div class="grid" id="totals"></div>
+<section><h2>Daily traffic</h2><small>🟢 Page views &nbsp; 🟡 Estimated tab visits</small><div id="trend"></div><div class="flex" id="dates"></div><details><summary>Daily numbers</summary><div id="daily"></div></details></section>
+<section><h2>Sections</h2><div id="sections"></div></section>
+<section><h2>Simulation activity</h2><div id="lessons"></div><p>A start means a control was used. Ends count reaching the final animation frame, once per opening. Visible time includes idle time and caps at 30 minutes per opening.</p></section>
+<section><h2>How visits began</h2><div id="sources"></div><p>First seen means no prior date on this browser within 90 days. Repeat visits are estimates. Clearing storage or using multiple devices affects them.</p></section>
+<p>Includes today so far in India. Days without counts show zero. New counters begin at rollout. Earlier tests may be included. Visits can repeat across tabs and after 30 minutes of inactivity.</p>
+<label><input type="checkbox" id="exclude"> Exclude this browser from future usage counts</label>
+<button id="refresh">Refresh</button></div></main><script type="module" src="/stats.js"></script></html>

@@ -49,4 +49,6 @@
 .home-grid~.hub-footnote{text-align:center}
 
 .maths-home{--tone:#e1f3f6;--accent:#17566a}
-@media(min-width:841px){.home-grid .maths-home{grid-column:1/-1;grid-template-columns:11% 1fr;gap:2.5%}}
+.science-home{--tone:#fff0e2;--accent:#924631}
+.discovery{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:20px 0;padding:20px;border-radius:20px;background:white;border:1px solid var(--theme-border)}
+.discovery div{flex:1 1 300px}.discovery p{margin:4px 0}.discovery a{color:var(--theme-accent);font-weight:bold}

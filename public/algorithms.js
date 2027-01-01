@@ -94,6 +94,8 @@ function pause() {
 }
 function show(step) {
   index = step;
+  if(index>0)lessonStart();
+  if(index>0&&index===steps.length-1)lessonEnd();
   const frame = steps[index];
   el('scene').innerHTML = draw(frame);
   el('counter').textContent = 'Step ' + (index+1) + ' of ' + steps.length;
@@ -129,7 +131,7 @@ function loadExample(n) {
   start();
 }
 function choose() {
-  const key = location.hash.slice(1);
+  const key = chosen();
   topic = Object.hasOwn(lessons,key) ? key : 'lift';
   lesson = lessons[topic];
   for (const link of el('topics').children) link.setAttribute('aria-current',link.hash === '#'+topic ? 'page' : 'false');
@@ -141,6 +143,7 @@ function choose() {
   el('input-label').hidden = el('apply').hidden = !lesson.prompt;
   el('compare').open = false;
   loadExample(0);
+  visit(topic);
 }
 function apply() {
   pause();
@@ -159,11 +162,11 @@ function apply() {
 el('topics').innerHTML = Object.entries(lessons).map(([key,item])=>'<a href="#'+key+'">'+item.title+'</a>').join('');
 buttons.forEach((button,i)=>{
   button.onclick = ()=>{
-    method = i;
+    lessonStart();method = i;
     start();
   };
 });
-el('example').onclick = ()=>loadExample(example+1);
+el('example').onclick = ()=>{lessonStart();loadExample(example+1)};
 el('apply').onclick = apply;
 el('data').oninput = ()=>{
   pause();
@@ -176,6 +179,7 @@ el('next').onclick = ()=>{pause();show(index+1);};
 el('timeline').oninput = event=>{pause();show(Number(event.target.value));};
 el('play').onclick = ()=>{
   if (timer) return pause();
+  lessonStart();
   if (index === steps.length-1) show(0);
   el('play').textContent = 'Pause';
   timer = setInterval(()=>show(index+1),1150);
@@ -190,3 +194,5 @@ el('examples').hidden = true;
 import('./themes.js').then(({mountTheme})=>mountTheme()).catch(()=>{
   document.documentElement.dataset.theme = 'classic';
 });
+
+import {visit,chosen,lessonStart,lessonEnd} from './lesson-nav.js';

@@ -8,3 +8,8 @@ work/
 .dev.vars
 .dev.vars.*
 *.log
+
+/public/maths/
+/public/algorithms/
+/public/sitemap.xml
+/public/lessons.html

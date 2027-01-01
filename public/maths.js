@@ -109,7 +109,7 @@ function update(){
 }
 function choose(){
  pause();
- const hash=location.hash.slice(1);
+ const hash=chosen();
  const key=Object.hasOwn(topics,hash)?hash:'sphere';
  lesson=topics[key];
  const menu=el('lesson');
@@ -126,7 +126,7 @@ function choose(){
   '<label for="v'+i+'">'+name+'<output id="out'+i+'"></output></label><input id="v'+i+'" type="range" min="'+min+'" max="'+max+'">').join('');
  values.forEach((_,i)=>el('v'+i).oninput=e=>{
   pause();
-  values[i]=+e.target.value;
+  lessonStart();values[i]=+e.target.value;
   if(key==='fractions'&&i===1){
    values[0]=Math.min(values[0],values[1]);
    el('v0').max=values[1];
@@ -137,11 +137,13 @@ function choose(){
   }
   update();
  });
+ visit(key);
  el('buttons').hidden=false;
  update();
 }
 el('play').onclick=()=>{
  if(timer)return pause();
+ lessonStart();
  const i=lesson.animate,lo=+el('v'+i).min,hi=+el('v'+i).max;
  const dir=lesson.reverse?-1:1;
  values[i]=dir===1?lo:hi;
@@ -150,7 +152,7 @@ el('play').onclick=()=>{
  timer=setInterval(()=>{
   values[i]+=dir;
   update();
-  if(values[i]===(dir===1?hi:lo))pause();
+  if(values[i]===(dir===1?hi:lo)){lessonEnd();pause()}
  },Math.max(35,Math.floor(3600/(hi-lo))));
 };
 el('lesson').onchange=e=>{location.hash=e.target.value};
@@ -163,3 +165,5 @@ import('./themes.js').then(({mountTheme})=>{
  const dock=el('theme-dock');
  if(dock)document.querySelector('main').after(dock);
 }).catch(()=>{});
+
+import {visit,chosen,lessonStart,lessonEnd} from './lesson-nav.js';

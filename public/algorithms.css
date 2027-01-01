@@ -71,3 +71,5 @@ summary{cursor:pointer;font-weight:700}
 .worked{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));text-align:center;gap:14px}
 .worked article{display:grid;justify-items:center;gap:8px;padding:10px;background:#f5f8fb;color:#142c44;border-radius:14px}
 .worked svg{width:100%;max-width:264px;font:700 18px system-ui}
+
+#more-lessons{margin:24px 0}#more-lessons a,main details summary{color:var(--theme-accent);font-weight:650}main details summary{cursor:pointer;padding:12px 0}
