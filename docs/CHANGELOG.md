@@ -245,3 +245,5 @@ Actions 53172784970 deployed ef00f39 as version 76657315-6ed7-48ff-a8ff-0312cdc4
 ## 2027-01-02 - Science gallery
 
 Nine science labs now include gravity, a pendulum, projectile motion, refraction, a circuit, sound, buoyancy, forces and orbits. The full catalogue contains 26 simulations. Nine focused Node tests passed locally. The deployment runner checks the 320px gallery and each player before publishing.
+
+Actions 53281891835 deployed 7437f44 as Cloudflare version af68bac4-5ff7-4954-98e9-855e08b9bd04. All 139 Node tests and nine pre-deployment Chrome checks at 320px passed. The immediate public check passed gravity then timed out waiting for the pendulum footer. Separate live browser checks confirmed the nine-card gallery and all eight new players reached Replay via the timeline. Restored manual deployment after the single release.

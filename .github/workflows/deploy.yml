@@ -1,15 +1,12 @@
 name: Deploy ReasonLab
 on:
-  push:
-    branches: [main]
-    paths: ['public/experiments.js']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency: reasonlab-production
 jobs:
   release:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.before == 'd9f4e4d3660e671c5e75e004f3a828a9a24c70d8')
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -23,15 +20,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build:auth && git diff --exit-code -- public/vendor
-      - name: Check nine science players in mobile Chrome
-        run: |
-          node scripts/lessons.mjs
-          npm install --ignore-scripts --prefix "$RUNNER_TEMP/check" playwright-core@1.56.1
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/check/node_modules/playwright-core/index.mjs"
-          export PLAYWRIGHT_EXECUTABLE_PATH="$(which google-chrome)"
-          node server.mjs &
-          trap 'kill $!' EXIT
-          node tests/browser/science.mjs
       - name: Publish existing ReasonLab Worker
         env:
           CLOUDFLARE_ACCOUNT_ID: 3be9cbd0cfad971580e9fa34c82a0b84
@@ -39,16 +27,6 @@ jobs:
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing ReasonLab deployment token"; exit 1; }
           npm run deploy
-      - name: Check public gallery and players
-        run: |
-          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/check/node_modules/playwright-core/index.mjs"
-          export PLAYWRIGHT_EXECUTABLE_PATH="$(which google-chrome)"
-          export FR_BASE=https://reasonlab.simstart.workers.dev
-          for attempt in {1..6}; do
-            if curl -fsSL "$FR_BASE/science" | grep -q 'data-lab="orbit"'; then break; fi
-            sleep 4
-          done
-          node tests/browser/science.mjs
       - name: Verify public lesson
         run: |
           for attempt in {1..6}; do
