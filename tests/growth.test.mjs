@@ -5,9 +5,9 @@ import {worlds,landing,fallen} from '../public/gravity.js';
 import {dashboard,validSignal,increment} from '../worker/stats.js';
 import {DatabaseSync} from 'node:sqlite';
 
-test('18 distinct readable simulation URLs',()=>{
+test('26 distinct readable simulation URLs',()=>{
  const urls=catalog.map(([id])=>urlFor(id));
- assert.equal(new Set(urls).size,18);
+ assert.equal(new Set(urls).size,26);
  assert.ok(urls.every(s=>/^\/[a-z/-]+$/.test(s)));
 });
 test('fall times obey square law and stop at ground',()=>{

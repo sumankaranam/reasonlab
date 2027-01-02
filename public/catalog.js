@@ -17,13 +17,21 @@ export const catalog=[
  ['maze','maze-search','Maze search','Trace how exploring one branch deeply differs from visiting nearby cells first in an unweighted maze.','Which approach guarantees the fewest moves?','Breadth-first search explores each distance before the next, so the first arrival is shortest.'],
  ['route','fastest-route','Fastest route','Explore a map with different travel costs and compare how Dijkstra and A* find a low-cost route.','Which wins, three steps costing 4 each or five costing 2 each?','Five steps take 10 time units, beating 12 for the shorter route.'],
  ['coins','coin-change','Coin change','Compare picking the largest coin first with building optimal answers from smaller totals.','Make 6 with coins of 1, 3 and 4. Can two coins beat greedy choice?','Yes. Greedy gives 4 + 1 + 1. Two coins of 3 suffice.'],
+ ["pendulum","pendulum","Pendulum swings","Change the string length and release angle. Time a full swing.","How does a 100 cm pendulum compare with a 25 cm one?","Four times the length gives twice the period."],
+ ["projectile","projectile-motion","Projectile motion","Launch a ball and see how angle and speed change its flight.","Which angle sends a ball farthest on level ground?","At 45°, sin(2θ) reaches 1. With no air resistance this maximises range."],
+ ["light","refraction","Bending light","Follow a ray from air into water or glass and see it change direction.","What happens at zero degrees to the normal?","The ray slows in glass but continues straight ahead."],
+ ["circuit","electric-circuit","Electric circuits","Adjust a battery and resistor to see current and power change.","What current flows at 6 volts through 10 ohms?","Divide 6 by 10 to get 0.6 amperes."],
+ ["sound","sound-waves","Sound waves","Watch air particles move and compare frequency with wavelength.","Does a louder wave have to be higher in pitch?","No. Increase amplitude while keeping frequency fixed. The pitch stays the same."],
+ ["floating","buoyancy","Float or sink?","Try the same block in different liquids and predict how much stays above the surface.","A block has half the density of water. How much floats above it?","Half the volume stays above water. The submerged half displaces enough water to balance the weight."],
+ ["force","forces-and-motion","Forces and motion","Push a cart from both sides. Change its mass and watch the acceleration.","What happens if you double the mass but keep the same net force?","Acceleration halves because the same force moves twice as much mass."],
+ ["orbit","planetary-orbits","Planetary orbits","Compare two planets circling the Sun and measure the length of a year.","Is a year at twice Earth’s distance twice as long?","It takes √8, or about 2.83 Earth years, to complete that orbit."],
  ['gravity','gravity','Gravity and free fall','Drop a ball on Earth, the Moon and Mars in a vacuum. Compare falling times from the same height.','How does quadrupling the drop height change the time?','Time doubles because the distance fallen is proportional to time squared.']
 ];
 export function area(id){
- if(id==='gravity')return 'science';
+ if(["gravity","pendulum","projectile","light","circuit","sound","floating","force","orbit"].includes(id))return 'science';
  return ['lift','tour','sort','search','maze','route','coins'].includes(id)?'algorithms':'maths';
 }
 export function urlFor(id){
  const [,slug]=catalog.find(row=>row[0]===id);
- return id==='gravity'?'/science':'/'+area(id)+'/'+slug;
+ return '/'+area(id)+'/'+slug;
 }

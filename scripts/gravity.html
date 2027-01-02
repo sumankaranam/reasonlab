@@ -1,0 +1,19 @@
+<!doctype html><html lang="en" data-theme="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gravity and free fall on Earth, Mars and the Moon | ReasonLab</title>
+<meta name="description" content="Race three falling balls under different gravity. Change the drop height, pause time and compare free fall on Earth, Mars and the Moon.">
+<link rel="canonical" href="https://reasonlab.simstart.workers.dev/science/gravity">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/maths.css">
+<style>.board{background:#132f40;color:white}.board svg{color:white}#caption{background:transparent}#more-lessons{margin-top:22px}#theme-dock .language-choice{display:none}</style></head>
+<body><header><a class="brand" href="/">ReasonLab</a><a href="/science">All experiments</a></header>
+<main><h1>Gravity <em>lab</em></h1>
+<section class="studio"><div class="board"><h2>Which ball lands first?</h2>
+<svg id="race" role="img" aria-label="Free fall from equal heights on Earth, Mars and the Moon" viewBox="0 0 420 315"></svg>
+<div id="caption">Three identical balls. No air resistance.</div></div>
+<div class="panel"><div class="kicker">FREE FALL FROM REST</div><div id="formula">Distance = ½ × g × t²</div>
+<div id="controls"><label for="height">Drop height <output id="meters">20 m</output></label><input type="range" id="height" min="1" max="100" value="20">
+<label for="time">Elapsed time <output id="elapsed">0 s</output></label><input type="range" id="time" min="0" max="1000" value="0"></div>
+<div class="buttons"><button id="play">Drop balls</button><button id="reset">Reset</button></div>
+<h3>Time to land</h3><div id="result"></div></div></section>
+<section class="proof"><h2>Why it works</h2><ol><li>All three balls start at rest. We ignore air resistance and use a constant surface gravity for each world.</li><li>Gravity adds speed every second. On Earth the ball gains about 9.81 metres per second each second. On the Moon it gains only 1.62.</li><li>Double the fall time and a ball travels four times as far, until it hits the ground. Change the height to see how long each trip takes.</li></ol></section>
+<h2>Try it yourself</h2><p>How does quadrupling the drop height change the time?</p><details><summary>Check your answer</summary>Compare 5 m and 20 m. Each landing time doubles because time is proportional to the square root of height.</details>
+</main><footer><a href="/usage-privacy">Visit statistics and opt out</a></footer><script type="module" src="/science.js"></script></body></html>

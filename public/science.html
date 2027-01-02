@@ -1,19 +1,24 @@
 <!doctype html><html lang="en" data-theme="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gravity and free fall on Earth, Mars and the Moon | ReasonLab</title>
-<meta name="description" content="Race three falling balls under different gravity. Change the drop height, pause time and compare free fall on Earth, Mars and the Moon.">
+<title>Visual science | Nine interactive physics experiments · ReasonLab</title>
+<meta name="description" content="Experiment with light, gravity, circuits, waves and forces. Make a prediction, change the controls and see what happens.">
 <link rel="canonical" href="https://reasonlab.simstart.workers.dev/science">
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/themes.css"><link rel="stylesheet" href="/maths.css">
-<style>.board{background:#132f40;color:white}.board svg{color:white}#caption{background:transparent}#more-lessons{margin-top:22px}#theme-dock .language-choice{display:none}</style></head>
-<body><header><a class="brand" href="/">ReasonLab</a><a href="/lessons">All simulations</a></header>
-<main><h1>Gravity <em>lab</em></h1>
-<section class="studio"><div class="board"><h2>Which ball lands first?</h2>
-<svg id="race" role="img" aria-label="Free fall from equal heights on Earth, Mars and the Moon" viewBox="0 0 420 315"></svg>
-<div id="caption">Three identical balls. No air resistance.</div></div>
-<div class="panel"><div class="kicker">FREE FALL FROM REST</div><div id="formula">Distance = ½ × g × t²</div>
-<div id="controls"><label for="height">Drop height <output id="meters">20 m</output></label><input type="range" id="height" min="1" max="100" value="20">
-<label for="time">Elapsed time <output id="elapsed">0 s</output></label><input type="range" id="time" min="0" max="1000" value="0"></div>
-<div class="buttons"><button id="play">Drop balls</button><button id="reset">Reset</button></div>
-<h3>Time to land</h3><div id="result"></div></div></section>
-<section class="proof"><h2>Why it works</h2><ol><li>All three balls start at rest. We ignore air resistance and use a constant surface gravity for each world.</li><li>Gravity adds speed every second. On Earth the ball gains about 9.81 metres per second each second. On the Moon it gains only 1.62.</li><li>Double the fall time and a ball travels four times as far, until it hits the ground. Change the height to see how long each trip takes.</li></ol></section>
-<h2>Try it yourself</h2><p>How does quadrupling the drop height change the time?</p><details><summary>Check your answer</summary>Compare 5 m and 20 m. Each landing time doubles because time is proportional to the square root of height.</details>
-</main><footer><a href="/usage-privacy">Visit statistics and opt out</a></footer><script type="module" src="/science.js"></script></body></html>
+<style>
+main{max-width:1160px;margin:auto}h1{margin-bottom:8px}.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px;margin:28px 0}
+.labs a{background:white;color:#153e3c;border-radius:22px;text-decoration:none;overflow:hidden;border:1px solid var(--theme-border);display:flex;flex-direction:column}
+.labs a:hover,.labs a:focus-visible{border-color:var(--theme-accent);box-shadow:0 8px 26px #173e3419}
+.labs svg{background:radial-gradient(ellipse at 70% 30%,#244c60,#102636);height:160px;padding:9px}
+.labs div{padding:20px}.labs p{margin:8px 0 0;line-height:1.5}.labs b{float:right;color:#10745d}#theme-dock .language-choice{display:none}
+</style></head><body><header><a class="brand" href="/">ReasonLab</a><a href="/lessons">All simulations</a></header>
+<main><h1>Visual <em>science</em></h1><p>Pick an experiment. Make a prediction, then change one thing at a time.</p>
+<section class="labs" aria-label="Nine experiments">
+<a href="/science/gravity"><svg data-lab="gravity" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Gravity and free fall</h2><p>Race falling balls on Earth, Mars and the Moon.</p></div></a>
+<a href="/science/pendulum"><svg data-lab="pendulum" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Pendulum swings</h2><p>Change the string length and release angle. Time a full swing.</p></div></a>
+<a href="/science/projectile-motion"><svg data-lab="projectile" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Projectile motion</h2><p>Launch a ball and see how angle and speed change its flight.</p></div></a>
+<a href="/science/refraction"><svg data-lab="light" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Bending light</h2><p>Follow a ray from air into water or glass and see it change direction.</p></div></a>
+<a href="/science/electric-circuit"><svg data-lab="circuit" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Electric circuits</h2><p>Adjust a battery and resistor to see current and power change.</p></div></a>
+<a href="/science/sound-waves"><svg data-lab="sound" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Sound waves</h2><p>Watch air particles move and compare frequency with wavelength.</p></div></a>
+<a href="/science/buoyancy"><svg data-lab="floating" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Float or sink?</h2><p>Try the same block in different liquids and predict how much stays above the surface.</p></div></a>
+<a href="/science/forces-and-motion"><svg data-lab="force" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Forces and motion</h2><p>Push a cart from both sides. Change its mass and watch the acceleration.</p></div></a>
+<a href="/science/planetary-orbits"><svg data-lab="orbit" aria-hidden="true" viewBox="0 0 420 315"></svg><div><b>↗</b><h2>Planetary orbits</h2><p>Compare two planets circling the Sun and measure the length of a year.</p></div></a>
+</section></main><footer><a href="/usage-privacy">Usage and privacy</a></footer><script type="module" src="/experiment-player.js"></script></body></html>

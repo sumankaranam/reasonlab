@@ -184,3 +184,7 @@ The grouped select in maths.html orders the ten lessons. maths.js synchronizes t
 public/catalog.js owns the 18 descriptions, examples, challenges and clean routes. scripts/lessons.mjs runs before serving locally or deploying and generates the directory, sitemap and lesson pages from the existing players. The original /maths and /algorithms hash URLs still work. public/gravity.js supplies vacuum free fall. The daily question rotates by India date.
 
 worker/stats.js validates an existing Supabase session against the user endpoint, requiring the confirmed report owner and matching verified Google identity. Only GET /api/stats can return aggregate rows. public/stats.html is an empty public shell with noindex. The new lab_counts aggregate table is created on demand alongside usage_totals, with the same daily cleanup. Signals share fixed counters and are excluded from page totals. Simulation names, time spent, source classes and browser recurrence are aggregates only. No lesson answers or identifiers are submitted. Public counters are estimates and can be spoofed.
+
+## Visual science
+
+/science is a nine-card gallery. scripts/lessons.mjs generates /science/gravity from scripts/gravity.html and eight other science pages from catalog.js. The science gallery and new players use the same SVG and model functions in public/experiments.js. public/experiment-player.js owns controls, timing and aggregate stats. The gravity race retains its own player. Run node scripts/lessons.mjs before local testing.

@@ -9,14 +9,14 @@ try{
  p.on('pageerror',e=>errors.push(e.message));
  await p.goto(base+'/lessons');
  const urls=await p.locator('article a').evaluateAll(links=>links.map(a=>a.href));
- assert.equal(urls.length,18);
+ assert.equal(urls.length,26);
  for(const url of urls){
   await p.goto(url);
   await p.locator('#play').waitFor();
   assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://reasonlab.simstart.workers.dev'+new URL(url).pathname);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),url);
   await p.locator('#play').click();
-  if(url.endsWith('/science')){
+  if(url.endsWith('/science/gravity')){
    await p.locator('#time').press('End');
    assert.equal(await p.getByText('Landed',{exact:true}).count(),3);
   }
@@ -32,5 +32,5 @@ try{
  assert.equal(await p.locator('.tile b').first().innerText(),'3');
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.deepEqual(errors,[]);
- console.log('PASS 18 simulation pages and owner dashboard with simulated sign-in');
+ console.log('PASS 26 simulation pages and owner dashboard with simulated sign-in');
 }finally{await browser.close()}

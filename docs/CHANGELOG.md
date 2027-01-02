@@ -241,3 +241,7 @@ Added /stats, /lessons, /science and individual canonical maths and algorithm ro
 Cloudflare version 1cc86ed8-f1b3-42ce-a151-11d91afd59b7 (Actions 53172279191) published the dashboard, challenge and simulation pages. Checked the live signed-out gate, maths and algorithm pages, gravity playback and aggregate D1 counts. These production checks contributed test traffic. Expanded the next sitemap build to include six additional learning sections. Search Console verification and indexing are separate steps.
 
 Actions 53172784970 deployed ef00f39 as version 76657315-6ed7-48ff-a8ff-0312cdc4f791. CI passed. All 28 public sitemap URLs returned HTTP 200 and passed the basic noindex checks. Search Console ownership and Google indexing have not been verified.
+
+## 2027-01-02 - Science gallery
+
+Nine science labs now include gravity, a pendulum, projectile motion, refraction, a circuit, sound, buoyancy, forces and orbits. The full catalogue contains 26 simulations. Nine focused Node tests passed locally. The deployment runner checks the 320px gallery and each player before publishing.
